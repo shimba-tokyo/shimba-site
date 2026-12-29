@@ -1,0 +1,10 @@
+# Netlify のローカル設定
+.netlify
+
+# この Mac だけの作業メモ・内部ツール（GitHub には上げない）
+CLAUDE.md
+NOTES-original.md
+report.sh
+private/
+
+.DS_Store

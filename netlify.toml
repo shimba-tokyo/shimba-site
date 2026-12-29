@@ -1,0 +1,3 @@
+# Netlify の設定。公開するのは public/ の中だけ。ビルド（変換）はしない。
+[build]
+  publish = "public"

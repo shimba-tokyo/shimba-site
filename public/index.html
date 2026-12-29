@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C5Y43S5MNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C5Y43S5MNX');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>食を通じて、新しい文化をつくる。</title>
+<meta name="description" content="食を通じて、新しい文化をつくる。私たちは流行を追うのではなく、本物の価値を追求し、新たな文化を生み出します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --ink: #1a1a1a;
+    --ink-soft: #4a4a4a;
+    --line: #d8d4ca;
+    --accent: #8a6f47;
+    --paper: #f3f0e8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Shippori Mincho', 'Noto Serif JP', serif;
+    font-weight: 400;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* Floating menu button */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 32px 48px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    pointer-events: none;
+  }
+  .menu-toggle {
+    pointer-events: auto;
+    background: rgba(0,0,0,0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: none;
+    cursor: pointer;
+    padding: 10px 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    color: rgba(255,255,255,0.9);
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+    border-radius: 2px;
+  }
+  .menu-toggle:hover { color: #fff; }
+  body.menu-open .menu-toggle,
+  body.scrolled-past-hero .menu-toggle {
+    color: var(--ink);
+    background: rgba(250, 250, 247, 0.7);
+  }
+
+  /* Slide-in menu panel */
+  .menu-panel {
+    position: fixed;
+    top: 0; right: 0;
+    width: min(420px, 100vw);
+    height: 100vh;
+    background: var(--bg);
+    z-index: 99;
+    padding: 100px 60px 60px;
+    transform: translateX(100%);
+    transition: transform 0.6s cubic-bezier(0.7, 0, 0.3, 1);
+    border-left: 1px solid var(--line);
+    overflow-y: auto;
+  }
+  body.menu-open .menu-panel { transform: translateX(0); }
+  .menu-panel ul { list-style: none; }
+  .menu-panel li {
+    margin-bottom: 24px;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  body.menu-open .menu-panel li { opacity: 1; transform: translateX(0); }
+  body.menu-open .menu-panel li:nth-child(1) { transition-delay: 0.2s; }
+  body.menu-open .menu-panel li:nth-child(2) { transition-delay: 0.28s; }
+  body.menu-open .menu-panel li:nth-child(3) { transition-delay: 0.36s; }
+  body.menu-open .menu-panel li:nth-child(4) { transition-delay: 0.44s; }
+  body.menu-open .menu-panel li:nth-child(5) { transition-delay: 0.52s; }
+  body.menu-open .menu-panel li:nth-child(6) { transition-delay: 0.6s; }
+  body.menu-open .menu-panel li:nth-child(7) { transition-delay: 0.68s; }
+  body.menu-open .menu-panel li:nth-child(8) { transition-delay: 0.76s; }
+  .menu-panel a {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 22px;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    display: block;
+    padding: 4px 0;
+    transition: color 0.3s;
+  }
+  .menu-panel a:hover { color: var(--accent); }
+  .menu-panel a .en {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    font-weight: 300;
+    text-transform: uppercase;
+  }
+  .menu-panel hr { border: none; border-top: 1px solid var(--line); margin: 36px 0 28px; }
+  .menu-panel .menu-sub a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.3);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+    z-index: 98;
+  }
+  body.menu-open .menu-overlay { opacity: 1; pointer-events: auto; }
+
+  /* Hero */
+  .hero {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .hero-bg img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center;
+    animation: heroZoom 22s ease-out forwards;
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.5) 100%);
+  }
+  @keyframes heroZoom {
+    from { transform: scale(1.0); }
+    to { transform: scale(1.0); }
+  }
+
+  /* Quietly fading lines — Japanese only */
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    padding: 0 48px;
+  }
+  .hero-line {
+    position: absolute;
+    text-align: center;
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 400;
+    font-size: clamp(20px, 2.8vw, 34px);
+    letter-spacing: 0.25em;
+    line-height: 2.4;
+    color: rgba(255,255,255,0.95);
+    text-shadow: 0 2px 30px rgba(0,0,0,0.4);
+    opacity: 0;
+    max-width: 900px;
+    transition: opacity 3s ease;
+  }
+  .hero-line.visible { opacity: 1; }
+  @media (max-width: 640px) {
+    .hero-line {
+      font-size: 22px;
+      letter-spacing: 0.18em;
+      line-height: 2.2;
+      padding: 0 16px;
+    }
+  }
+
+  /* Subtle scroll cue — just a thin line that breathes */
+  .hero-scroll {
+    position: absolute;
+    bottom: 50px; left: 50%;
+    transform: translateX(-50%);
+    width: 1px; height: 50px;
+    background: rgba(255,255,255,0.6);
+    z-index: 2;
+    opacity: 0;
+    animation: fadeIn 2s ease 4s forwards;
+    transform-origin: top;
+  }
+  .hero-scroll::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.95);
+    animation: scrollPulse 3s ease 4s infinite;
+    transform-origin: top;
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(0); }
+    50% { transform: scaleY(1); }
+  }
+
+  /* Section base */
+  section { padding: 160px 48px; position: relative; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  /* Philosophy — extremely quiet, centered */
+  .philosophy {
+    background: var(--bg);
+    text-align: center;
+  }
+  .philosophy h2 {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 400;
+    font-size: clamp(22px, 2.8vw, 30px);
+    letter-spacing: 0.18em;
+    line-height: 2.6;
+    margin-bottom: 70px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .philosophy .body {
+    max-width: 540px;
+    margin: 0 auto;
+    font-size: 15px;
+    line-height: 2.6;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+    text-wrap: pretty;
+  }
+  .philosophy .body p { margin-bottom: 28px; text-wrap: pretty; }
+  .philosophy .body p:last-child { margin-bottom: 0; }
+  @media (max-width: 768px) {
+    .philosophy .body {
+      font-size: 14px;
+      line-height: 2.3;
+      max-width: none;
+      padding: 0 16px;
+    }
+    .philosophy .body p { margin-bottom: 22px; }
+  }
+
+  /* Divider — a single thin line breathing space */
+  .divider {
+    width: 1px; height: 80px;
+    background: var(--line);
+    margin: 0 auto;
+    display: block;
+  }
+
+  /* Stores — no header, just a quiet list */
+  .stores {
+    background: var(--paper);
+    padding: 140px 48px;
+  }
+  .store-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .store-item {
+    display: grid;
+    grid-template-columns: 280px 60px 1fr;
+    gap: 60px;
+    padding: 44px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: center;
+    transition: padding 0.6s ease;
+  }
+  .store-item:first-child { border-top: 1px solid var(--line); }
+  .store-thumb {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .store-thumb img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: opacity 0.6s ease;
+    opacity: 0.92;
+  }
+  .store-item:hover .store-thumb img {
+    opacity: 1;
+  }
+  /* For vertical photos: contain instead of cover, with paper-color padding */
+  .store-thumb.is-vertical {
+    background: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .store-thumb.is-vertical img {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    opacity: 1;
+  }
+  .store-thumb-empty {
+    width: 100%; height: 100%;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .store-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .store-info h3 {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 500;
+    font-size: 30px;
+    letter-spacing: 0.12em;
+    margin-bottom: 10px;
+    transition: color 0.4s ease;
+  }
+  .store-info h3 .en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.4em;
+    margin-left: 18px;
+    font-weight: 300;
+  }
+  .store-info p {
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+  }
+  .store-item:hover .store-info h3 {
+    color: var(--accent);
+  }
+  /* Logo replacement for store list */
+  .store-info h3.is-logo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 8px;
+  }
+  .store-info h3.is-logo .logo-img {
+    width: auto;
+    object-fit: contain;
+    transition: opacity 0.4s ease;
+    /* Default — overridden per store */
+    height: 36px;
+    max-width: 200px;
+  }
+  /* Per-store sizing in top page list */
+  .store-info h3.is-logo[data-store="owari"] .logo-img { height: 50px; }
+  .store-info h3.is-logo[data-store="kanjo"] .logo-img { height: 44px; }
+  .store-info h3.is-logo[data-store="nebuka"] .logo-img { height: 56px; }
+  .store-info h3.is-logo[data-store="sekijitsu"] .logo-img { height: 70px; }
+  .store-info h3.is-logo[data-store="makimaki"] .logo-img { height: 18px; max-width: 140px; }
+  .store-item:hover .store-info h3.is-logo .logo-img { opacity: 0.7; }
+
+  /* Recruit — quiet panel */
+  .recruit-cta {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 140px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .recruit-cta::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 800px; height: 800px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(138, 111, 71, 0.18) 0%, transparent 60%);
+  }
+  .recruit-cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .recruit-cta h2 {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 400;
+    font-size: clamp(22px, 2.8vw, 30px);
+    letter-spacing: 0.15em;
+    line-height: 2.4;
+    margin-bottom: 36px;
+  }
+  .recruit-cta p {
+    font-size: 14px;
+    line-height: 2.4;
+    color: rgba(250, 250, 247, 0.7);
+    margin-bottom: 56px;
+    letter-spacing: 0.05em;
+  }
+  .recruit-btn {
+    display: inline-block;
+    padding: 18px 56px;
+    border: 1px solid rgba(250, 250, 247, 0.8);
+    color: var(--bg);
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    transition: all 0.4s ease;
+    font-family: 'Shippori Mincho', serif;
+  }
+  .recruit-btn:hover { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+
+  /* Footer — minimal */
+  footer {
+    padding: 50px 48px;
+    text-align: center;
+    border-top: 1px solid var(--line);
+  }
+  footer .footer-tag {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+  footer .footer-copy {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+
+  /* Reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.6s ease, transform 1.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Language switcher (top of menu) */
+  .menu-lang {
+    margin-bottom: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    opacity: 0;
+    transform: translateX(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  body.menu-open .menu-lang { opacity: 1; transform: translateX(0); transition-delay: 0.16s; }
+  .menu-lang button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 6px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    transition: color 0.3s ease;
+  }
+  .menu-lang button:hover { color: var(--ink); }
+  .menu-lang button.active { color: var(--accent); font-weight: 500; }
+  .menu-lang .sep { opacity: 0.4; }
+
+  /* Helper: hide line break on mobile (let text wrap naturally) */
+  @media (max-width: 640px) {
+    br.pc-only { display: none; }
+    br.sp-only { display: inline; }
+  }
+  br.sp-only { display: none; }
+
+  @media (max-width: 768px) {
+    header { padding: 24px; }
+    .menu-toggle { font-size: 11px; padding: 8px 14px; letter-spacing: 0.3em; }
+    .menu-panel { padding: 80px 32px 40px; }
+    .hero-lines { padding: 0 32px; }
+    section, .stores { padding: 100px 24px; }
+    .recruit-cta { padding: 100px 24px; }
+    footer { padding: 40px 24px; }
+    .store-item {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding: 30px 0;
+    }
+    .store-item:hover { padding-left: 0; padding-right: 0; }
+    .store-thumb { aspect-ratio: 16/10; }
+    .store-info h3 { font-size: 22px; }
+    .store-info h3 .en { display: block; margin-left: 0; margin-top: 6px; }
+    /* Smaller logos on mobile */
+    .store-info h3.is-logo { gap: 14px; }
+    .store-info h3.is-logo[data-store="owari"] .logo-img { height: 42px; }
+    .store-info h3.is-logo[data-store="kanjo"] .logo-img { height: 38px; }
+    .store-info h3.is-logo[data-store="nebuka"] .logo-img { height: 48px; }
+    .store-info h3.is-logo[data-store="sekijitsu"] .logo-img { height: 56px; }
+    .store-info h3.is-logo[data-store="makimaki"] .logo-img { height: 16px; max-width: 120px; }
+    .divider { height: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <button class="menu-toggle" id="menuToggle">MENU</button>
+</header>
+<div class="menu-overlay" id="menuOverlay"></div>
+<aside class="menu-panel" id="menuPanel">
+  <div class="menu-lang">
+    <button data-lang="ja">JA</button>
+    <span class="sep">/</span>
+    <button data-lang="en">EN</button>
+    <span class="sep">/</span>
+    <button data-lang="zh-TW">繁</button>
+    <span class="sep">/</span>
+    <button data-lang="zh-CN">简</button>
+  </div>
+  <ul>
+    <li><a href="#philosophy"><span data-i18n data-ja="想い" data-en="Our Belief" data-zh-tw="信念" data-zh-cn="信念">想い</span><span class="en">Omoi</span></a></li>
+    <li><a href="stores/owari.html"><span data-i18n data-ja="終りの季節" data-en="Owari no Kisetsu" data-zh-tw="終之季節" data-zh-cn="终之季节">終りの季節</span><span class="en" data-i18n data-ja="Owari no Kisetsu" data-en="Wine Bar" data-zh-tw="葡萄酒吧" data-zh-cn="葡萄酒吧">Owari no Kisetsu</span></a></li>
+    <li><a href="stores/kanjo.html"><span data-i18n data-ja="感情" data-en="Kanjo" data-zh-tw="感情" data-zh-cn="感情">感情</span><span class="en" data-i18n data-ja="Kanjo" data-en="Duck &amp; Soba" data-zh-tw="鴨與蕎麥麵" data-zh-cn="鸭与荞麦面">Kanjo</span></a></li>
+    <li><a href="stores/nebuka.html"><span data-i18n data-ja="根深" data-en="Nebuka" data-zh-tw="根深" data-zh-cn="根深">根深</span><span class="en" data-i18n data-ja="Nebuka" data-en="Vegetable" data-zh-tw="蔬菜" data-zh-cn="蔬菜">Nebuka</span></a></li>
+    <li><a href="stores/sekijitsu.html"><span data-i18n data-ja="積日" data-en="Sekijitsu" data-zh-tw="積日" data-zh-cn="积日">積日</span><span class="en" data-i18n data-ja="Sekijitsu" data-en="Gallery" data-zh-tw="藝廊" data-zh-cn="艺廊">Sekijitsu</span></a></li>
+    <li><a href="stores/makimaki.html"><span data-i18n data-ja="makimaki" data-en="Makimaki" data-zh-tw="makimaki" data-zh-cn="makimaki">makimaki</span><span class="en" data-i18n data-ja="Makimaki" data-en="Hosomaki" data-zh-tw="細捲" data-zh-cn="细卷">Makimaki</span></a></li>
+    <li><hr></li>
+    <li class="menu-sub"><a href="recruit.html">RECRUIT</a></li>
+  </ul>
+</aside>
+
+<!-- Hero -->
+<div class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="images/owari-01.jpg" alt="">
+  </div>
+  <div class="hero-lines" id="heroLines">
+    <div class="hero-line" data-i18n data-ja="食を通じて、<br class=&quot;sp-only&quot;>新しい文化をつくる。" data-en="Creating new culture<br class=&quot;sp-only&quot;> through food." data-zh-tw="藉由飲食，<br class=&quot;sp-only&quot;>創造新的文化。" data-zh-cn="通过饮食，<br class=&quot;sp-only&quot;>创造新的文化。">食を通じて、<br class="sp-only">新しい文化をつくる。</div>
+    <div class="hero-line" data-i18n data-ja="本物の価値を、追求する。" data-en="Pursuing what is truly valuable." data-zh-tw="追求真正的價值。" data-zh-cn="追求真正的价值。">本物の価値を、追求する。</div>
+    <div class="hero-line" data-i18n data-ja="一過性で終わらない、革新を。" data-en="Innovation that endures." data-zh-tw="持續不息的創新。" data-zh-cn="持续不息的创新。">一過性で終わらない、革新を。</div>
+  </div>
+  <div class="hero-scroll"></div>
+</div>
+
+<!-- Philosophy -->
+<section id="philosophy" class="philosophy">
+  <div class="section-inner">
+    <h2 class="reveal" data-i18n data-ja="流行を追うのではなく、<br>本物の価値を追求し、<br>新たな文化を生み出す。" data-en="Not chasing trends, <br>but pursuing what is truly valuable, <br>and creating a new culture.">流行を追うのではなく、<br>本物の価値を追求し、<br>新たな文化を生み出す。</h2>
+    <div class="body reveal">
+      <p data-i18n data-ja="スタッフが誇りを持って働ける環境を整え、お客様やパートナーと共に、食の未来を育みます。" data-en="We create an environment where our staff can work with pride, and together with our guests and partners, we cultivate the future of food." data-zh-tw="打造員工能驕傲工作的環境，與客人及夥伴共同孕育飲食的未來。" data-zh-cn="打造员工能骄傲工作的环境，与客人及伙伴共同孕育饮食的未来。">スタッフが誇りを持って働ける環境を整え、お客様やパートナーと共に、食の未来を育みます。</p>
+      <p data-i18n data-ja="一過性で終わらない革新を続け、その精神を次世代へと繋ぎます。" data-en="We continue with innovation that endures, passing on this spirit to the next generation." data-zh-tw="持續不息的創新，將此精神傳承予下個世代。" data-zh-cn="持续不息的创新，将此精神传承予下个世代。">一過性で終わらない革新を続け、その精神を次世代へと繋ぎます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- A breath between sections -->
+<div class="divider"></div>
+
+<!-- Stores -->
+<section class="stores">
+  <div class="store-list">
+    <a href="stores/owari.html" class="store-item reveal">
+      <div class="store-thumb"><img src="images/owari-01.jpg" alt=""></div>
+      <div class="store-num">01</div>
+      <div class="store-info">
+        <h3 class="is-logo" data-store="owari"><img src="images/logos/owari-logo.png" alt="終りの季節" class="logo-img"><span class="en">Owari no Kisetsu</span></h3>
+        <p data-i18n data-ja="ワインバー" data-en="Wine Bar" data-zh-tw="葡萄酒吧" data-zh-cn="葡萄酒吧">ワインバー</p>
+      </div>
+    </a>
+    <a href="stores/kanjo.html" class="store-item reveal">
+      <div class="store-thumb"><img src="images/kanjo-01.jpg" alt=""></div>
+      <div class="store-num">02</div>
+      <div class="store-info">
+        <h3 class="is-logo" data-store="kanjo"><img src="images/logos/kanjo-logo.png" alt="感情" class="logo-img"><span class="en">Kanjo</span></h3>
+        <p data-i18n data-ja="鴨料理と手打ち蕎麦" data-en="Duck & Handmade Soba" data-zh-tw="鴨肉料理與手打蕎麥麵" data-zh-cn="鸭肉料理与手打荞麦面">鴨料理と手打ち蕎麦</p>
+      </div>
+    </a>
+    <a href="stores/nebuka.html" class="store-item reveal">
+      <div class="store-thumb"><img src="images/nebuka-01.jpg" alt=""></div>
+      <div class="store-num">03</div>
+      <div class="store-info">
+        <h3 class="is-logo" data-store="nebuka"><img src="images/logos/nebuka-logo.png" alt="根深" class="logo-img"><span class="en">Nebuka</span></h3>
+        <p data-i18n data-ja="野菜が主役のレストラン" data-en="Vegetable-Focused Restaurant" data-zh-tw="以蔬菜為主角的餐廳" data-zh-cn="以蔬菜为主角的餐厅">野菜が主役のレストラン</p>
+      </div>
+    </a>
+    <a href="stores/sekijitsu.html" class="store-item reveal">
+      <div class="store-thumb"><img src="images/sekijitsu-thumb.jpg" alt=""></div>
+      <div class="store-num">04</div>
+      <div class="store-info">
+        <h3 class="is-logo" data-store="sekijitsu"><img src="images/logos/sekijitsu-logo.png" alt="積日" class="logo-img"><span class="en">Sekijitsu</span></h3>
+        <p data-i18n data-ja="ギャラリー" data-en="Gallery" data-zh-tw="藝廊" data-zh-cn="艺廊">ギャラリー</p>
+      </div>
+    </a>
+    <a href="stores/makimaki.html" class="store-item reveal">
+      <div class="store-thumb"><img src="images/makimaki-01.jpg" alt=""></div>
+      <div class="store-num">05</div>
+      <div class="store-info">
+        <h3 class="is-logo" data-store="makimaki"><img src="images/logos/makimaki-logo.png" alt="makimaki" class="logo-img"><span class="en">Makimaki</span></h3>
+        <p data-i18n data-ja="細巻き専門店" data-en="Hosomaki Specialty" data-zh-tw="細捲專賣店" data-zh-cn="细卷专卖店">細巻き専門店</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- Recruit -->
+<section class="recruit-cta">
+  <div class="recruit-cta-inner reveal">
+    <h2 data-i18n data-ja="共に、食の未来を<br>育むひとへ。" data-en="To those who would cultivate <br>the future of food with us.">共に、食の未来を<br>育むひとへ。</h2>
+    <p data-i18n data-ja="全店舗にて、一緒に働く仲間を募集しております。" data-en="We welcome new members to join our team across all our locations." data-zh-tw="本集團全店誠摯招募一同工作的夥伴。" data-zh-cn="本集团全店诚挚招募一同工作的伙伴。">全店舗にて、一緒に働く仲間を募集しております。</p>
+    <a href="recruit.html" class="recruit-btn" data-i18n data-ja="採用情報を見る" data-en="View Recruitment" data-zh-tw="查看招聘資訊" data-zh-cn="查看招聘信息">採用情報を見る</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-tag" data-i18n data-ja="食を通じて、新しい文化をつくる。" data-en="Creating new culture through food." data-zh-tw="藉由飲食，創造新的文化。" data-zh-cn="通过饮食，创造新的文化。">食を通じて、新しい文化をつくる。</div>
+  <div class="footer-copy">&copy; 2026 &middot; Tokyo</div>
+</footer>
+
+<script>
+  // Menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const menuOverlay = document.getElementById('menuOverlay');
+  function toggleMenu() { document.body.classList.toggle('menu-open'); }
+  menuToggle.addEventListener('click', toggleMenu);
+  menuOverlay.addEventListener('click', toggleMenu);
+  document.querySelectorAll('.menu-panel a').forEach(a => {
+    a.addEventListener('click', () => {
+      if (a.getAttribute('href').startsWith('#')) document.body.classList.remove('menu-open');
+    });
+  });
+
+  // Header state on scroll
+  const hero = document.getElementById('hero');
+  function updateScroll() {
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    if (heroBottom < 80) document.body.classList.add('scrolled-past-hero');
+    else document.body.classList.remove('scrolled-past-hero');
+  }
+  window.addEventListener('scroll', updateScroll);
+  updateScroll();
+
+  // Hero fading lines — quietly, longer
+  const lines = document.querySelectorAll('.hero-line');
+  let currentLine = 0;
+  const showLine = (i) => {
+    lines.forEach((l, idx) => l.classList.toggle('visible', idx === i));
+  };
+  setTimeout(() => showLine(0), 1200);
+  setInterval(() => {
+    currentLine = (currentLine + 1) % lines.length;
+    showLine(currentLine);
+  }, 6000);
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 120);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Language switcher
+  function applyLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const ja = el.dataset.ja;
+      const en = el.dataset.en;
+      const zhTw = el.dataset.zhTw;
+      const zhCn = el.dataset.zhCn;
+      let text;
+      if (lang === 'en' && en) text = en;
+      else if (lang === 'zh-TW' && zhTw) text = zhTw;
+      else if (lang === 'zh-CN' && zhCn) text = zhCn;
+      else text = ja;
+      if (text) el.innerHTML = text;
+    });
+    document.querySelectorAll('.menu-lang button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+    try { localStorage.setItem('shimba-lang', lang); } catch(e) {}
+  }
+  let savedLang = 'ja';
+  try { savedLang = localStorage.getItem('shimba-lang') || 'ja'; } catch(e) {}
+  applyLang(savedLang);
+  document.querySelectorAll('.menu-lang button').forEach(btn => {
+    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+  });
+</script>
+
+</body>
+</html>

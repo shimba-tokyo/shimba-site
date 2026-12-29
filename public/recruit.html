@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C5Y43S5MNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C5Y43S5MNX');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>採用情報</title>
+<meta name="description" content="本物の価値を追求する仲間を、お待ちしています。全店舗にて、一緒に働く仲間を募集しております。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --ink: #1a1a1a;
+    --ink-soft: #4a4a4a;
+    --line: #d8d4ca;
+    --accent: #8a6f47;
+    --paper: #f3f0e8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Shippori Mincho', 'Noto Serif JP', serif;
+    font-weight: 400;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* Floating menu */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 32px 48px;
+    display: flex;
+    justify-content: flex-end;
+    pointer-events: none;
+  }
+  .menu-toggle {
+    pointer-events: auto;
+    background: rgba(250, 250, 247, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: none;
+    cursor: pointer;
+    padding: 10px 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    color: var(--ink);
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+    border-radius: 2px;
+  }
+  .menu-panel {
+    position: fixed;
+    top: 0; right: 0;
+    width: min(420px, 100vw);
+    height: 100vh;
+    background: var(--bg);
+    z-index: 99;
+    padding: 100px 60px 60px;
+    transform: translateX(100%);
+    transition: transform 0.6s cubic-bezier(0.7, 0, 0.3, 1);
+    border-left: 1px solid var(--line);
+    overflow-y: auto;
+  }
+  body.menu-open .menu-panel { transform: translateX(0); }
+  .menu-panel ul { list-style: none; }
+  .menu-panel li { margin-bottom: 24px; opacity: 0; transform: translateX(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  body.menu-open .menu-panel li { opacity: 1; transform: translateX(0); }
+  body.menu-open .menu-panel li:nth-child(1) { transition-delay: 0.2s; }
+  body.menu-open .menu-panel li:nth-child(2) { transition-delay: 0.28s; }
+  body.menu-open .menu-panel li:nth-child(3) { transition-delay: 0.36s; }
+  body.menu-open .menu-panel li:nth-child(4) { transition-delay: 0.44s; }
+  body.menu-open .menu-panel li:nth-child(5) { transition-delay: 0.52s; }
+  body.menu-open .menu-panel li:nth-child(6) { transition-delay: 0.6s; }
+  body.menu-open .menu-panel li:nth-child(7) { transition-delay: 0.68s; }
+  body.menu-open .menu-panel li:nth-child(8) { transition-delay: 0.76s; }
+  .menu-panel a {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 22px;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    display: block;
+    padding: 4px 0;
+    transition: color 0.3s;
+  }
+  .menu-panel a:hover { color: var(--accent); }
+  .menu-panel a .en {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    font-weight: 300;
+    text-transform: uppercase;
+  }
+  .menu-panel hr { border: none; border-top: 1px solid var(--line); margin: 36px 0 28px; }
+  .menu-panel .menu-sub a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.3);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+    z-index: 98;
+  }
+  body.menu-open .menu-overlay { opacity: 1; pointer-events: auto; }
+
+  .recruit-hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 160px 48px 100px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .recruit-hero::before {
+    content: '';
+    position: absolute;
+    bottom: -200px; right: -200px;
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, var(--paper) 0%, transparent 70%);
+    z-index: 0;
+  }
+  .recruit-hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    width: 100%;
+  }
+  .recruit-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(60px, 11vw, 130px);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    margin-bottom: 40px;
+    color: var(--ink);
+    font-style: italic;
+    opacity: 0;
+    animation: gentleFade 2.5s ease 0.4s forwards;
+  }
+  .recruit-hero h2 {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 400;
+    font-size: clamp(22px, 3vw, 32px);
+    letter-spacing: 0.12em;
+    line-height: 2;
+    margin-bottom: 50px;
+    opacity: 0;
+    animation: gentleFade 2.5s ease 1s forwards;
+    text-wrap: pretty;
+  }
+  .recruit-intro {
+    max-width: 640px;
+    margin: 0 auto;
+    font-size: 15px;
+    line-height: 2.4;
+    color: var(--ink-soft);
+    opacity: 0;
+    animation: gentleFade 2s ease 1.6s forwards;
+    text-wrap: pretty;
+  }
+  @keyframes gentleFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  section { padding: 130px 48px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.5em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .section-title {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 400;
+    font-size: clamp(24px, 3vw, 32px);
+    letter-spacing: 0.12em;
+    line-height: 2;
+    margin-bottom: 60px;
+    text-align: center;
+  }
+
+  .message-section { background: var(--paper); }
+  .message-body {
+    max-width: 620px;
+    margin: 0 auto;
+    font-size: 15px;
+    line-height: 2.4;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+  .message-body p { margin-bottom: 24px; text-wrap: pretty; }
+  .message-body p:first-child {
+    font-size: 18px;
+    color: var(--ink);
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .jobs-section { background: var(--bg); }
+  .job-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 30px;
+  }
+  .job-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 1.5fr auto;
+    gap: 48px;
+    padding: 48px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: center;
+    transition: padding 0.5s ease, background 0.5s ease;
+  }
+  .job-item:first-child { border-top: 1px solid var(--line); }
+  .job-item:hover { padding-left: 16px; padding-right: 16px; background: var(--paper); }
+  .job-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+  }
+  .job-shop {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 500;
+    font-size: 28px;
+    letter-spacing: 0.1em;
+  }
+  .job-shop .en {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.4em;
+    margin-top: 6px;
+    font-weight: 300;
+  }
+  .job-detail {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.9;
+  }
+  .job-detail strong {
+    display: block;
+    font-weight: 500;
+    color: var(--ink);
+    font-size: 13px;
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+  .job-roles { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 14px; }
+  .job-roles a {
+    font-size: 12px; letter-spacing: 0.08em; color: var(--ink);
+    border: 1px solid var(--line); padding: 4px 12px; border-radius: 2px;
+    transition: border-color 0.3s, color 0.3s, background 0.3s; background: var(--bg);
+  }
+  .job-roles a:hover { border-color: var(--accent); color: var(--accent); }
+  .job-link {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: var(--ink);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 4px;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+  .job-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .job-link::after { content: ' \2192'; }
+
+  .recruit-note {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 100px 48px;
+    text-align: center;
+  }
+  .recruit-note .section-eyebrow { color: var(--accent); }
+  .recruit-note-inner { max-width: 700px; margin: 0 auto; }
+  .recruit-note h2 {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 400;
+    font-size: clamp(22px, 3vw, 30px);
+    letter-spacing: 0.12em;
+    margin-bottom: 32px;
+    line-height: 2;
+    text-wrap: pretty;
+  }
+  .recruit-note p {
+    font-size: 14px;
+    line-height: 2.2;
+    color: rgba(250, 250, 247, 0.75);
+    text-wrap: pretty;
+  }
+  .recruit-note p + p { margin-top: 16px; }
+
+  .benefits-section { background: var(--paper); }
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+    margin-top: 40px;
+  }
+  .benefit-card {
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+  }
+  .benefit-card .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.4em;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .benefit-card h3 {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+  }
+  .benefit-card p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 2;
+  }
+
+  footer {
+    padding: 50px 48px;
+    text-align: center;
+    border-top: 1px solid var(--line);
+  }
+  footer .footer-tag {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  footer .footer-copy {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.4s ease, transform 1.4s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Language switcher */
+  .menu-lang {
+    margin-bottom: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    opacity: 0;
+    transform: translateX(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  body.menu-open .menu-lang { opacity: 1; transform: translateX(0); transition-delay: 0.16s; }
+  .menu-lang button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 6px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    transition: color 0.3s ease;
+  }
+  .menu-lang button:hover { color: var(--ink); }
+  .menu-lang button.active { color: var(--accent); font-weight: 500; }
+  .menu-lang .sep { opacity: 0.4; }
+
+  /* Helper: hide line break on mobile */
+  @media (max-width: 640px) {
+    br.pc-only { display: none; }
+  }
+
+  @media (max-width: 768px) {
+    header { padding: 24px; }
+    .menu-toggle { font-size: 11px; padding: 8px 14px; letter-spacing: 0.3em; }
+    .menu-panel { padding: 80px 32px 40px; }
+    .recruit-hero, section { padding: 100px 24px; }
+    .recruit-note { padding: 80px 24px; }
+    footer { padding: 40px 24px; }
+    .job-item {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 36px 0;
+    }
+    .job-item:hover { padding-left: 0; padding-right: 0; background: transparent; }
+    .job-shop { font-size: 22px; }
+    .benefits-grid { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <button class="menu-toggle" id="menuToggle">MENU</button>
+</header>
+<div class="menu-overlay" id="menuOverlay"></div>
+<aside class="menu-panel" id="menuPanel">
+  <div class="menu-lang">
+    <button data-lang="ja">JA</button>
+    <span class="sep">/</span>
+    <button data-lang="en">EN</button>
+    <span class="sep">/</span>
+    <button data-lang="zh-TW">繁</button>
+    <span class="sep">/</span>
+    <button data-lang="zh-CN">简</button>
+  </div>
+  <ul>
+    <li><a href="index.html#philosophy">想い<span class="en">Omoi</span></a></li>
+    <li><a href="stores/owari.html">終りの季節<span class="en">Owari no Kisetsu</span></a></li>
+    <li><a href="stores/kanjo.html">感情<span class="en">Kanjo</span></a></li>
+    <li><a href="stores/nebuka.html">根深<span class="en">Nebuka</span></a></li>
+    <li><a href="stores/sekijitsu.html">積日<span class="en">Sekijitsu</span></a></li>
+    <li><a href="stores/makimaki.html">makimaki<span class="en">Makimaki</span></a></li>
+    <li><hr></li>
+    <li class="menu-sub"><a href="recruit.html">RECRUIT</a></li>
+  </ul>
+</aside>
+
+<div class="recruit-hero">
+  <div class="recruit-hero-inner">
+    <h1>Recruit.</h1>
+    <h2 data-i18n data-ja="本物の価値を追求する仲間を、<br class=&quot;pc-only&quot;>お待ちしています。" data-en="We welcome <br class=&quot;pc-only&quot;>those who pursue authentic value." data-zh-tw="誠摯期待<br class=&quot;pc-only&quot;>追求真正價值的夥伴。" data-zh-cn="诚挚期待<br class=&quot;pc-only&quot;>追求真正价值的伙伴。">本物の価値を追求する仲間を、<br class="pc-only">お待ちしています。</h2>
+    <p class="recruit-intro" data-i18n data-ja="全店舗にて、一緒に働く仲間を募集しております。スタッフが誇りを持って働ける環境を整え、お客様やパートナーと共に、食の未来を育んでいます。" data-en="We are seeking those who would work alongside us at all our restaurants. We build environments where our staff can work with pride, and together with our guests and partners, we cultivate the future of food." data-zh-tw="集團全店誠摯招募一同工作的夥伴。打造員工能驕傲工作的環境，與客人及夥伴共同孕育飲食的未來。" data-zh-cn="集团全店诚招一同工作的伙伴。打造员工能骄傲工作的环境，与客人及伙伴共同孕育饮食的未来。">全店舗にて、一緒に働く仲間を募集しております。スタッフが誇りを持って働ける環境を整え、お客様やパートナーと共に、食の未来を育んでいます。</p>
+  </div>
+</div>
+
+<section class="message-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Our Message</div>
+      <h2 class="section-title" data-i18n data-ja="私たちが、<br>大切にしていること" data-en="What We <br>Value" data-zh-tw="我們所<br>重視的事" data-zh-cn="我们所<br>重视的事">私たちが、<br>大切にしていること</h2>
+    </div>
+    <div class="message-body reveal">
+      <p data-i18n data-ja="この業界で働くひとが、もっと幸せになってほしい。" data-en="We hope those who work in this industry can become happier." data-zh-tw="希望從事這個產業的人們,能擁有更多幸福。" data-zh-cn="希望从事这个产业的人们,能拥有更多幸福。">この業界で働くひとが、もっと幸せになってほしい。</p>
+      <p data-i18n data-ja="飲食業界には、料理を愛し、お客様の笑顔のために情熱を注ぐ素晴らしい人たちがたくさんいます。けれども、長く続けるための環境は、まだまだ整っているとは言えません。私たちは、そこを変えていきたいと考えています。" data-en="In the food industry, there are many wonderful people who love cooking and pour their passion into the smiles of their guests. However, environments that allow people to continue long-term are still not well established. We want to change that." data-zh-tw="餐飲業界中,有許多熱愛料理、為客人的笑容傾注熱情的優秀人才。然而,讓人能長期持續工作的環境,仍稱不上完善。我們希望改變這一點。" data-zh-cn="餐饮业界中,有许多热爱料理、为客人的笑容倾注热情的优秀人才。然而,让人能长期持续工作的环境,仍称不上完善。我们希望改变这一点。">飲食業界には、料理を愛し、お客様の笑顔のために情熱を注ぐ素晴らしい人たちがたくさんいます。けれども、長く続けるための環境は、まだまだ整っているとは言えません。私たちは、そこを変えていきたいと考えています。</p>
+      <p data-i18n data-ja="たとえば、週休2日をきちんと守ること。業界の中でも納得のいく給与をお渡しすること。頑張りに対しては、常に昇給で応えていくこと。これらは特別なことではなく、当たり前であるべきだと信じています。" data-en="For example, properly observing two days off per week. Paying salaries that are convincing within the industry. Always responding to effort with raises. We believe these are not special, but should be the standard." data-zh-tw="例如,確實遵守每週兩天休假。在業界內也提供令人滿意的薪資。對於努力,始終以加薪回應。我們相信這些並非特別之事,而是理所當然應該做到的。" data-zh-cn="例如,确实遵守每周两天休假。在业界内也提供令人满意的薪资。对于努力,始终以加薪回应。我们相信这些并非特别之事,而是理所当然应该做到的。">たとえば、週休2日をきちんと守ること。業界の中でも納得のいく給与をお渡しすること。頑張りに対しては、常に昇給で応えていくこと。これらは特別なことではなく、当たり前であるべきだと信じています。</p>
+      <p data-i18n data-ja="料理を続けたい、お客様に喜んでいただきたい ── その想いを、何年経っても、何十年経っても、持ち続けられるように。長く愛される店であるためには、まず長く働ける場所であること。私たちはそう考えています。" data-en="To continue cooking, to bring joy to our guests — that this thought can be held for years, for decades to come. To be a restaurant loved for a long time, it must first be a place where one can work for a long time. That is our belief." data-zh-tw="想繼續做料理,想為客人帶來喜悅——願這份心意,即便經過多年、數十年也能持續懷抱。要成為長久受人喜愛的店,首先必須是能長久工作的地方。我們如此思考。" data-zh-cn="想继续做料理,想为客人带来喜悦——愿这份心意,即便经过多年、数十年也能持续怀抱。要成为长久受人喜爱的店,首先必须是能长久工作的地方。我们如此思考。">料理を続けたい、お客様に喜んでいただきたい ── その想いを、何年経っても、何十年経っても、持ち続けられるように。長く愛される店であるためには、まず長く働ける場所であること。私たちはそう考えています。</p>
+      <p data-i18n data-ja="年齢やキャリアではなく、これからの活躍に期待します。一緒に、食の未来を育んでいける仲間を、心からお待ちしています。" data-en="Not age or career history, but your future contributions are what we look forward to. We sincerely welcome those who can cultivate the future of food alongside us." data-zh-tw="我們期待的並非年齡或經歷,而是您未來的活躍表現。誠摯期待能與我們共同孕育飲食未來的夥伴。" data-zh-cn="我们期待的并非年龄或经历,而是您未来的活跃表现。诚挚期待能与我们共同孕育饮食未来的伙伴。">年齢やキャリアではなく、これからの活躍に期待します。一緒に、食の未来を育んでいける仲間を、心からお待ちしています。</p>
+    </div>
+  </div>
+</section>
+
+<section class="jobs-section" id="jobs">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Open Positions</div>
+      <h2 class="section-title" data-i18n data-ja="募集中の店舗" data-en="Open Positions by Location" data-zh-tw="招募中的店舗" data-zh-cn="招募中的店铺">募集中の店舗</h2>
+    </div>
+
+    <div class="job-list">
+      <div class="job-item reveal" id="kanjo">
+        <div class="job-num">01</div>
+        <div class="job-shop">感情<span class="en">KANJO</span></div>
+        <div class="job-detail">
+          <strong>鴨料理と手打ち蕎麦／六本木</strong>
+          料理長候補・調理スタッフ・サービス・ソムリエなど、一緒に働く仲間を募集中。月給35万円〜100万円（経験・能力により決定）。完全週休2日制、独立支援制度あり。
+          <div class="job-roles"><a href="jobs/kanjo-head-chef.html">料理長候補</a><a href="jobs/kanjo-store-manager.html">店長候補・マネージャー</a><a href="jobs/kanjo-cooking-staff.html">調理・キッチンスタッフ</a><a href="jobs/kanjo-sommelier.html">ソムリエ</a><a href="jobs/kanjo-cooking-assistant.html">調理補助・見習い</a><a href="jobs/kanjo-service.html">サービス・ホール</a></div>
+        </div>
+        <a href="https://job.inshokuten.com/kanto/work/detail/68034" target="_blank" rel="noopener" class="job-link">View Details</a>
+      </div>
+
+      <div class="job-item reveal" id="nebuka">
+        <div class="job-num">02</div>
+        <div class="job-shop">根深<span class="en">NEBUKA</span></div>
+        <div class="job-detail">
+          <strong>野菜が主役のレストラン／六本木</strong>
+          調理スタッフ・調理補助・ソムリエ・料理長候補を募集。月給32万円〜70万円。野菜とジビエに本気で向き合いたい方を、お待ちしています。
+          <div class="job-roles"><a href="jobs/nebuka-head-chef.html">料理長候補</a><a href="jobs/nebuka-sommelier.html">ソムリエ</a><a href="jobs/nebuka-cooking-staff.html">調理・キッチンスタッフ</a><a href="jobs/nebuka-cooking-assistant.html">調理補助・見習い</a></div>
+        </div>
+        <a href="https://job.inshokuten.com/kanto/work/detail/72207" target="_blank" rel="noopener" class="job-link">View Details</a>
+      </div>
+
+      <div class="job-item reveal" id="other">
+        <div class="job-num">03</div>
+        <div class="job-shop">その他店舗<span class="en">OTHER STORES</span></div>
+        <div class="job-detail">
+          <strong>各店舗にて募集中</strong>
+          終りの季節（ワインバー）、積日（ギャラリー）、makimaki（細巻き専門店）でも、一緒に働く仲間を募集しております。
+          <div class="job-roles"><a href="jobs/makimaki-cooking-staff.html">makimaki 調理・キッチン</a><a href="jobs/makimaki-sales-staff.html">makimaki 販売スタッフ</a></div>
+        </div>
+        <a href="https://job.inshokuten.com/kanto/work/detail/85918/fulltime" target="_blank" rel="noopener" class="job-link">View Details</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="benefits-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Why Join Us</div>
+      <h2 class="section-title" data-i18n data-ja="私たちと<br>働く魅力" data-en="Why Work <br>With Us" data-zh-tw="與我們<br>共事的魅力" data-zh-cn="与我们<br>共事的魅力">私たちと<br>働く魅力</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <div class="num">01</div>
+        <h3 data-i18n data-ja="完全週休2日制" data-en="Two-Day Weekends" data-zh-tw="完全週休二日制" data-zh-cn="完全周休二日制">完全週休2日制</h3>
+        <p data-i18n data-ja="休みは、しっかり休む。完全週休2日制を守り、夏季・冬季休暇もご用意しています。プライベートの時間を大切にできる環境です。" data-en="Rest properly when resting. We observe a complete two-day weekend and also offer summer and winter vacations. An environment where private time can be valued." data-zh-tw="休假時就好好休息。確實實施完全週休二日制,並備有夏季與冬季休假。是能珍視私人時間的環境。" data-zh-cn="休假时就好好休息。确实实施完全周休二日制,并备有夏季与冬季休假。是能珍视私人时间的环境。">休みは、しっかり休む。完全週休2日制を守り、夏季・冬季休暇もご用意しています。プライベートの時間を大切にできる環境です。</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="num">02</div>
+        <h3 data-i18n data-ja="業界水準を超える給与" data-en="Above-Industry Salary" data-zh-tw="超越業界水準的薪資" data-zh-cn="超越业界水准的薪资">業界水準を超える給与</h3>
+        <p data-i18n data-ja="飲食業界全体と比較しても、納得のいく水準の給与をお渡しすることを大切にしています。仕事への対価は、働く方への敬意の表れだと考えています。" data-en="We value paying salaries at a level that is convincing even compared to the entire food industry. Compensation for work is a reflection of respect for those who work." data-zh-tw="即便與整個餐飲業界相比,我們也重視給付令人滿意水準的薪資。對工作的報酬,是對工作者敬意的展現。" data-zh-cn="即便与整个餐饮业界相比,我们也重视给付令人满意水准的薪资。对工作的报酬,是对工作者敬意的展现。">飲食業界全体と比較しても、納得のいく水準の給与をお渡しすることを大切にしています。仕事への対価は、働く方への敬意の表れだと考えています。</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="num">03</div>
+        <h3 data-i18n data-ja="定期的な昇給" data-en="Regular Raises" data-zh-tw="定期加薪" data-zh-cn="定期加薪">定期的な昇給</h3>
+        <p data-i18n data-ja="頑張りには、必ず昇給で応えていきます。最低年4回の査定を実施し、スキルアップや成果に応じて、継続的に給与が上がる仕組みを整えています。" data-en="We always respond to effort with raises. We conduct evaluations at least four times a year, with a structure where salaries continuously rise according to skill development and results." data-zh-tw="對於努力,我們必定以加薪回應。每年至少實施四次考核,建立依據技能提升與成果,持續提升薪資的制度。" data-zh-cn="对于努力,我们必定以加薪回应。每年至少实施四次考核,建立依据技能提升与成果,持续提升薪资的制度。">頑張りには、必ず昇給で応えていきます。最低年4回の査定を実施し、スキルアップや成果に応じて、継続的に給与が上がる仕組みを整えています。</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="num">04</div>
+        <h3 data-i18n data-ja="充実の福利厚生" data-en="Comprehensive Benefits" data-zh-tw="完善的福利" data-zh-cn="完善的福利">充実の福利厚生</h3>
+        <p data-i18n data-ja="社会保険完備、交通費全額支給、家族手当、住宅手当、まかない・食事補助など、安心して働ける土台を整えています。" data-en="Full social insurance, full transportation expenses, family allowance, housing allowance, staff meals and meal subsidies — we have built a foundation where you can work with peace of mind." data-zh-tw="完備社會保險、全額交通費補助、家庭津貼、住宅津貼、員工餐與餐費補助等,打造能安心工作的基礎。" data-zh-cn="完备社会保险、全额交通费补助、家庭津贴、住宅津贴、员工餐与餐费补助等,打造能安心工作的基础。">社会保険完備、交通費全額支給、家族手当、住宅手当、まかない・食事補助など、安心して働ける土台を整えています。</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="num">05</div>
+        <h3 data-i18n data-ja="生産者と直接つながる" data-en="Direct Connection with Producers" data-zh-tw="與生產者直接連結" data-zh-cn="与生产者直接连结">生産者と直接つながる</h3>
+        <p data-i18n data-ja="定期的な生産地訪問を通じて、素材への理解を深める機会があります。料理を素材から学び、視野を広げたい方にとって絶好の環境です。" data-en="Through regular visits to production areas, there are opportunities to deepen understanding of ingredients. An ideal environment for those who want to learn cooking from ingredients and broaden their perspective." data-zh-tw="透過定期前往產地參訪,有機會加深對食材的理解。對於想從食材學習料理、拓展視野的人來說,是絕佳的環境。" data-zh-cn="通过定期前往产地参访,有机会加深对食材的理解。对于想从食材学习料理、拓展视野的人来说,是绝佳的环境。">定期的な生産地訪問を通じて、素材への理解を深める機会があります。料理を素材から学び、視野を広げたい方にとって絶好の環境です。</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="num">06</div>
+        <h3 data-i18n data-ja="独立支援とキャリア" data-en="Independence Support & Career" data-zh-tw="獨立支援與職涯發展" data-zh-cn="独立支援与职涯发展">独立支援とキャリア</h3>
+        <p data-i18n data-ja="将来の独立や、新店舗での店長・料理長としての活躍など、長く料理の世界で生きていくためのキャリアを共に考えていきます。" data-en="Future independence, becoming a manager or head chef at a new location — we consider together the career path for living long in the world of cuisine." data-zh-tw="從未來的獨立創業,到於新分店擔任店長、主廚等活躍機會,共同思考能在料理世界長久發展的職涯規劃。" data-zh-cn="从未来的独立创业,到于新分店担任店长、主厨等活跃机会,共同思考能在料理世界长久发展的职涯规划。">将来の独立や、新店舗での店長・料理長としての活躍など、長く料理の世界で生きていくためのキャリアを共に考えていきます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="recruit-note">
+  <div class="recruit-note-inner reveal">
+    <div class="section-eyebrow">Message</div>
+    <h2 data-i18n data-ja="あなたの想いを、<br>聞かせてください。" data-en="Please share <br>your story with us." data-zh-tw="請與我們分享<br>您的心意。" data-zh-cn="请与我们分享<br>您的心意。">あなたの想いを、<br>聞かせてください。</h2>
+    <p data-i18n data-ja="学歴や経歴ではなく、これまで取り組んでこられたこと、これから挑戦したいことを大切にしています。" data-en="Not academic or career history, but what you have worked on so far and what you wish to challenge from now — these are what we value." data-zh-tw="我們重視的並非學歷或經歷,而是您至今所投入的事情,以及未來想挑戰的目標。" data-zh-cn="我们重视的并非学历或经历,而是您至今所投入的事情,以及未来想挑战的目标。">学歴や経歴ではなく、これまで取り組んでこられたこと、これから挑戦したいことを大切にしています。</p>
+    <p data-i18n data-ja="「食」と真摯に向き合いたい方、ぜひ一度お話を聞かせてください。" data-en="For those who wish to face &quot;food&quot; sincerely, please share your story with us." data-zh-tw="希望真摯面對「飲食」的您,請務必讓我們聽聽您的故事。" data-zh-cn="希望真挚面对「饮食」的您,请务必让我们听听您的故事。">「食」と真摯に向き合いたい方、ぜひ一度お話を聞かせてください。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-tag" data-i18n data-ja="食を通じて、新しい文化をつくる。" data-en="Creating new culture through food." data-zh-tw="藉由飲食，創造新的文化。" data-zh-cn="通过饮食，创造新的文化。">食を通じて、新しい文化をつくる。</div>
+  <div class="footer-copy">&copy; 2026 &middot; Tokyo</div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const menuOverlay = document.getElementById('menuOverlay');
+  function toggleMenu() { document.body.classList.toggle('menu-open'); }
+  menuToggle.addEventListener('click', toggleMenu);
+  menuOverlay.addEventListener('click', toggleMenu);
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Language switcher
+  function applyLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const ja = el.dataset.ja;
+      const en = el.dataset.en;
+      if (lang === 'en' && en) { el.innerHTML = en; }
+      else if (ja) { el.innerHTML = ja; }
+    });
+    document.querySelectorAll('.menu-lang button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+    try { localStorage.setItem('shimba-lang', lang); } catch(e) {}
+  }
+  let savedLang = 'ja';
+  try { savedLang = localStorage.getItem('shimba-lang') || 'ja'; } catch(e) {}
+  applyLang(savedLang);
+  document.querySelectorAll('.menu-lang button').forEach(btn => {
+    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+  });
+</script>
+
+</body>
+</html>

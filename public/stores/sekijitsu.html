@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C5Y43S5MNX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C5Y43S5MNX');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>積日</title>
+<meta name="description" content="作家と使い手が自然に交わる、交流の場としてのギャラリー。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css">
+<style>
+  /* Vertical photo treatment for sekijitsu hero */
+  .store-hero {
+    background: var(--paper);
+    height: auto;
+    min-height: 100vh;
+    padding: 120px 0 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+  }
+  .store-hero-bg {
+    position: relative;
+    inset: auto;
+    width: min(420px, 70vw);
+    height: 60vh;
+    flex-shrink: 0;
+  }
+  .store-hero-bg .hero-slide img {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+  }
+  .store-hero-bg::after {
+    display: none;
+  }
+  /* Hero text in a clean centered block, not overlapping photo */
+  .store-hero-inner {
+    position: relative;
+    z-index: 2;
+    background: none;
+    padding: 0 32px;
+    border-radius: 0;
+    backdrop-filter: none;
+    max-width: 700px;
+  }
+  .store-num-large { color: var(--ink-soft) !important; margin-bottom: 30px; }
+  .store-title.is-logo img { 
+    filter: none !important;
+    opacity: 1 !important;
+  }
+  .store-title-en { color: var(--ink-soft) !important; }
+  .store-tagline { color: var(--ink) !important; text-shadow: none !important; }
+  .store-hero-meta a {
+    color: var(--ink-soft) !important;
+    border-bottom-color: var(--line) !important;
+  }
+  .store-hero-meta a:hover {
+    color: var(--accent) !important;
+    border-bottom-color: var(--accent) !important;
+  }
+  .store-hero-meta .divider-dot {
+    background: var(--line) !important;
+  }
+  /* Featured image (mid-section) for vertical photo */
+  .featured-image-vertical {
+    background: var(--paper);
+    padding: 100px 48px;
+    display: flex;
+    justify-content: center;
+  }
+  .featured-image-vertical img {
+    max-height: 80vh;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  /* Desktop: photo and text side by side */
+  @media (min-width: 900px) {
+    .store-hero {
+      flex-direction: row;
+      gap: 80px;
+      padding: 100px 60px;
+      justify-content: center;
+      align-items: center;
+    }
+    .store-hero-bg {
+      width: 480px;
+      height: 75vh;
+    }
+    .store-hero-inner {
+      text-align: left;
+      max-width: 480px;
+    }
+    .store-hero-inner .store-title.is-logo,
+    .store-hero-inner .store-hero-meta {
+      justify-content: flex-start;
+    }
+  }
+  @media (max-width: 768px) {
+    .featured-image-vertical { padding: 60px 24px; }
+    .featured-image-vertical img { max-height: 70vh; }
+    .store-hero { padding: 100px 0 40px; gap: 30px; }
+    .store-hero-bg { height: 50vh; width: min(320px, 80vw); }
+  }
+</style>
+</head>
+<body class="no-hero-image">
+
+<header>
+  <button class="menu-toggle" id="menuToggle">MENU</button>
+</header>
+<div class="menu-overlay" id="menuOverlay"></div>
+<aside class="menu-panel" id="menuPanel">
+  <div class="menu-lang">
+    <button data-lang="ja">JA</button>
+    <span class="sep">/</span>
+    <button data-lang="en">EN</button>
+    <span class="sep">/</span>
+    <button data-lang="zh-TW">繁</button>
+    <span class="sep">/</span>
+    <button data-lang="zh-CN">简</button>
+  </div>
+  <ul>
+    <li><a href="../index.html#philosophy"><span data-i18n data-ja="想い" data-en="Belief" data-zh-tw="信念" data-zh-cn="信念">想い</span><span class="en">Omoi</span></a></li>
+    <li><a href="owari.html"><span data-i18n data-ja="終りの季節" data-en="Owari no Kisetsu" data-zh-tw="終之季節" data-zh-cn="终之季节">終りの季節</span><span class="en" data-i18n data-ja="Owari no Kisetsu" data-en="Wine Bar" data-zh-tw="葡萄酒吧" data-zh-cn="葡萄酒吧">Owari no Kisetsu</span></a></li>
+    <li><a href="kanjo.html"><span data-i18n data-ja="感情" data-en="Kanjo" data-zh-tw="感情" data-zh-cn="感情">感情</span><span class="en" data-i18n data-ja="Kanjo" data-en="Duck &amp; Soba" data-zh-tw="鴨與蕎麥麵" data-zh-cn="鸭与荞麦面">Kanjo</span></a></li>
+    <li><a href="nebuka.html"><span data-i18n data-ja="根深" data-en="Nebuka" data-zh-tw="根深" data-zh-cn="根深">根深</span><span class="en" data-i18n data-ja="Nebuka" data-en="Vegetable" data-zh-tw="蔬菜" data-zh-cn="蔬菜">Nebuka</span></a></li>
+    <li><a href="sekijitsu.html"><span data-i18n data-ja="積日" data-en="Sekijitsu" data-zh-tw="積日" data-zh-cn="积日">積日</span><span class="en" data-i18n data-ja="Sekijitsu" data-en="Gallery" data-zh-tw="藝廊" data-zh-cn="艺廊">Sekijitsu</span></a></li>
+    <li><a href="makimaki.html"><span data-i18n data-ja="makimaki" data-en="Makimaki" data-zh-tw="makimaki" data-zh-cn="makimaki">makimaki</span><span class="en" data-i18n data-ja="Makimaki" data-en="Hosomaki" data-zh-tw="細捲" data-zh-cn="细卷">Makimaki</span></a></li>
+    <li><hr></li>
+    <li class="menu-sub"><a href="../recruit.html">RECRUIT</a></li>
+  </ul>
+</aside>
+
+<div class="store-hero" id="store-hero">
+  <div class="store-hero-bg">
+    <div class="hero-slide"><img src="../images/sekijitsu-01.jpg" alt=""></div>
+    <div class="hero-slide"><img src="../images/sekijitsu-02.jpg" alt=""></div>
+  </div>
+  <div class="store-hero-inner">
+    <div class="store-num-large">04 / 05</div>
+    <h1 class="store-title is-logo" data-store="sekijitsu"><img src="../images/logos/sekijitsu-logo.png" alt="積日"></h1>
+    <div class="store-title-en">Sekijitsu</div>
+    <p class="store-tagline" data-i18n data-ja="作家と使い手が自然に交わる、<br class=&quot;pc-only&quot;>交流の場としてのギャラリー。" data-en="A gallery where makers and users <br class=&quot;pc-only&quot;>naturally meet and connect." data-zh-tw="創作者與使用者自然交流的<br class=&quot;pc-only&quot;>藝廊空間。" data-zh-cn="创作者与使用者自然交流的<br class=&quot;pc-only&quot;>艺廊空间。">作家と使い手が自然に交わる、<br class="pc-only">交流の場としてのギャラリー。</p>
+    <div class="store-hero-meta">
+      <a href="https://www.google.com/maps/search/?api=1&query=東京都文京区湯島2-31-25+太陽ビル" target="_blank" rel="noopener">
+        <svg class="map-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 C8 2 5 5 5 9 c0 5 7 13 7 13 s7-8 7-13 c0-4-3-7-7-7 z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <span data-i18n data-ja="文京区湯島2-31-25" data-en="Yushima 2-31-25, Bunkyo-ku" data-zh-tw="文京區湯島2-31-25" data-zh-cn="文京区汤岛2-31-25">文京区湯島2-31-25</span>
+      </a>
+      <span class="divider-dot"></span>
+      <a href="https://www.instagram.com/sekijitsu_tokyo/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg class="ig-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+        <span>@sekijitsu_tokyo</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<section class="concept" data-open="false">
+  <div class="section-inner">
+    <button class="concept-toggle reveal" aria-expanded="false" aria-controls="concept-body">
+      <h2 data-i18n data-ja="ギャラリー" data-en="Gallery" data-zh-tw="藝廊" data-zh-cn="艺廊">ギャラリー</h2>
+      <div class="toggle-line"></div>
+      <span class="toggle-label">More</span>
+    </button>
+    <div class="concept-body" id="concept-body">
+      <div class="body">
+        <p data-i18n data-ja="作家と使い手が自然に交わる、交流の場としてのギャラリー。展示のみならず、人と人が対話することで生まれる「新たな価値」を大切にしています。" data-en="A gallery as a place of exchange where makers and users naturally meet. Beyond mere exhibition, we cherish the &quot;new value&quot; born from dialogue between people." data-zh-tw="創作者與使用者自然交流的藝廊空間。不僅止於展示,更珍視人與人對話間誕生的「新價值」。" data-zh-cn="创作者与使用者自然交流的艺廊空间。不仅止于展示,更珍视人与人对话间诞生的「新价值」。">作家と使い手が自然に交わる、交流の場としてのギャラリー。展示のみならず、人と人が対話することで生まれる「新たな価値」を大切にしています。</p>
+        <p data-i18n data-ja="ものづくりの背景にある、作り手の想いと時間。それを使い手が手にとり、日々を共にすることで、作品は新たな表情を見せはじめる。積日 ── 重ねた日々の中で育まれていく価値を、ここでは静かに祝福しています。" data-en="The maker's thoughts and time behind the craft. As the user takes them in hand and shares their days, the work begins to show new expressions. Sekijitsu — here we quietly celebrate the value cultivated through accumulated days." data-zh-tw="創作背後,作家的心意與時光。當使用者將其握於手中、共度日日,作品便開始展現新的面貌。積日——在此靜靜祝福日積月累中孕育而生的價值。" data-zh-cn="创作背后,作家的心意与时光。当使用者将其握于手中、共度日日,作品便开始展现新的面貌。积日——在此静静祝福日积月累中孕育而生的价值。">ものづくりの背景にある、作り手の想いと時間。それを使い手が手にとり、日々を共にすることで、作品は新たな表情を見せはじめる。積日 ── 重ねた日々の中で育まれていく価値を、ここでは静かに祝福しています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="featured-image-vertical reveal">
+  <img src="../images/sekijitsu-01.jpg" alt="" loading="lazy">
+</div>
+
+<section class="story">
+  <div class="section-inner">
+    <div class="body reveal">
+      <p data-i18n data-ja="静かな路地裏。提灯の光がほのかに照らす一室に、作家の手仕事が並びます。" data-en="A quiet back alley. In a room softly lit by lantern light, the handcrafted works of artists are arranged." data-zh-tw="靜謐的小巷深處。在燈籠光線淡淡照映的一室之中,陳列著作家的手作之物。" data-zh-cn="静谧的小巷深处。在灯笼光线淡淡照映的一室之中,陈列着作家的手作之物。">静かな路地裏。提灯の光がほのかに照らす一室に、作家の手仕事が並びます。</p>
+      <p data-i18n data-ja="作品はただ陳列されるためにあるのではなく、誰かの暮らしに迎え入れられ、日々を共にする中で、はじめてその真価を発揮する ── そう信じています。だからこのギャラリーでは、展示そのものよりも、作家と使い手が言葉を交わす時間を何より大切にしています。" data-en="Works do not exist merely to be displayed. We believe they only show their true value when welcomed into someone's life and shared throughout the days. That is why, in this gallery, we cherish above all the time when makers and users exchange words — even more than the exhibition itself." data-zh-tw="作品並非僅為陳列而存在,而是被迎入某人的生活、共度日日後,才首次發揮其真正的價值——我們如此相信。因此,本藝廊比起展示本身,更重視作家與使用者交談的時光。" data-zh-cn="作品并非仅为陈列而存在,而是被迎入某人的生活、共度日日后,才首次发挥其真正的价值——我们如此相信。因此,本艺廊比起展示本身,更重视作家与使用者交谈的时光。">作品はただ陳列されるためにあるのではなく、誰かの暮らしに迎え入れられ、日々を共にする中で、はじめてその真価を発揮する ── そう信じています。だからこのギャラリーでは、展示そのものよりも、作家と使い手が言葉を交わす時間を何より大切にしています。</p>
+      <p data-i18n data-ja="湯島の落ち着いた住宅街にある、和室の佇まい。畳の上に置かれた一輪挿しや、囲炉裏のような木の卓を囲んで、ゆっくりと作品の話をする。そんな積み重ねの中から、新たな縁と文化が育まれていきます。" data-en="A Japanese-style room in the quiet residential area of Yushima. A single-stem vase on the tatami, gathering around a wooden table reminiscent of an irori hearth, slowly speaking of the works. From such accumulated moments, new connections and culture are cultivated." data-zh-tw="位於湯島寧靜住宅區的和室空間。圍繞著榻榻米上的單枝插花、宛如圍爐裏般的木桌,慢慢地談論作品。在這樣的累積之中,新的緣分與文化得以孕育。" data-zh-cn="位于汤岛宁静住宅区的和室空间。围绕着榻榻米上的单枝插花、宛如围炉里般的木桌,慢慢地谈论作品。在这样的累积之中,新的缘分与文化得以孕育。">湯島の落ち着いた住宅街にある、和室の佇まい。畳の上に置かれた一輪挿しや、囲炉裏のような木の卓を囲んで、ゆっくりと作品の話をする。そんな積み重ねの中から、新たな縁と文化が育まれていきます。</p>
+    </div>
+  </div>
+</section>
+
+<section class="info-section">
+  <div class="section-inner">
+    <div class="info-table reveal">
+      <div data-i18n data-ja="業態" data-en="Type" data-zh-tw="業態" data-zh-cn="业态">業態</div>
+      <div data-i18n data-ja="ギャラリー" data-en="Gallery" data-zh-tw="藝廊" data-zh-cn="艺廊">ギャラリー</div>
+      <div data-i18n data-ja="所在地" data-en="Address" data-zh-tw="地址" data-zh-cn="地址">所在地</div>
+      <div><a href="https://www.google.com/maps/search/?api=1&query=東京都文京区湯島2-31-25+太陽ビル" target="_blank" rel="noopener" data-i18n data-ja="東京都文京区湯島2-31-25 太陽ビル<span class=&quot;ext&quot;>Map ↗</span>" data-en="Taiyo Bldg, 2-31-25 Yushima, Bunkyo-ku, Tokyo<span class=&quot;ext&quot;>Map ↗</span>" data-zh-tw="東京都文京區湯島2-31-25 太陽大樓<span class=&quot;ext&quot;>Map ↗</span>" data-zh-cn="东京都文京区汤岛2-31-25 太阳大楼<span class=&quot;ext&quot;>Map ↗</span>">東京都文京区湯島2-31-25 太陽ビル<span class="ext">Map ↗</span></a></div>
+      <div data-i18n data-ja="最寄駅" data-en="Nearest Station" data-zh-tw="最近車站" data-zh-cn="最近车站">最寄駅</div>
+      <div data-i18n data-ja="東京メトロ千代田線「湯島駅」より徒歩" data-en="Walk from Yushima Station (Chiyoda Line)" data-zh-tw="東京地鐵千代田線「湯島站」步行" data-zh-cn="东京地铁千代田线「汤岛站」步行">東京メトロ千代田線「湯島駅」より徒歩</div>
+      <div data-i18n data-ja="営業時間" data-en="Hours" data-zh-tw="營業時間" data-zh-cn="营业时间">営業時間</div>
+      <div data-i18n data-ja="※詳細はお問い合わせください" data-en="Please inquire for details" data-zh-tw="詳情請洽詢" data-zh-cn="详情请洽询">※詳細はお問い合わせください</div>
+      <div data-i18n data-ja="定休日" data-en="Closed" data-zh-tw="公休日" data-zh-cn="公休日">定休日</div>
+      <div data-i18n data-ja="不定休" data-en="Irregular" data-zh-tw="不定休" data-zh-cn="不定休">不定休</div>
+      <div data-i18n data-ja="展示について" data-en="Exhibitions" data-zh-tw="展覽資訊" data-zh-cn="展览信息">展示について</div>
+      <div data-i18n data-ja="不定期で企画展を開催。詳細は別途ご案内いたします。" data-en="Special exhibitions held periodically. Details announced separately." data-zh-tw="不定期舉辦企劃展。詳情另行通知。" data-zh-cn="不定期举办企划展。详情另行通知。">不定期で企画展を開催。詳細は別途ご案内いたします。</div>
+      <div>Instagram</div>
+      <div><a href="https://www.instagram.com/sekijitsu_tokyo/" target="_blank" rel="noopener"><svg class="ig-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>@sekijitsu_tokyo<span class="ext">↗</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="store-recruit">
+  <div class="store-recruit-inner reveal">
+    <h2 data-i18n data-ja="新たな価値を、<br>共に育むひとへ。" data-en="For those who would cultivate <br>new value with us." data-zh-tw="致與我們一同<br>孕育新價值的人。" data-zh-cn="致与我们一同<br>孕育新价值的人。">新たな価値を、<br>共に育むひとへ。</h2>
+    <p data-i18n data-ja="一緒に働くギャラリースタッフを募集しております。<br class=&quot;pc-only&quot;>作家と使い手をつなぐ、その場の空気を創るお仕事です。" data-en="We welcome gallery staff to join our team. <br class=&quot;pc-only&quot;>A role that connects makers and users, shaping the atmosphere of the space." data-zh-tw="誠徵共同工作的藝廊人員。<br class=&quot;pc-only&quot;>是連結創作者與使用者，營造空間氛圍的工作。" data-zh-cn="诚招共同工作的艺廊人员。<br class=&quot;pc-only&quot;>是连结创作者与使用者，营造空间氛围的工作。">一緒に働くギャラリースタッフを募集しております。<br class="pc-only">作家と使い手をつなぐ、その場の空気を創るお仕事です。</p>
+    <a href="../recruit.html" class="recruit-btn" data-i18n data-ja="採用情報を見る" data-en="View Recruitment" data-zh-tw="查看招聘資訊" data-zh-cn="查看招聘信息">採用情報を見る</a>
+  </div>
+</section>
+
+<nav class="store-nav">
+  <a href="nebuka.html" class="nav-prev">
+    <span class="arrow">&larr;</span>
+    <span>
+      <span class="nav-label">Prev</span>
+      <span class="nav-name" data-i18n data-ja="根深" data-en="Nebuka" data-zh-tw="根深" data-zh-cn="根深">根深</span>
+    </span>
+  </a>
+  <a href="../index.html" class="nav-list">All Stores</a>
+  <a href="makimaki.html" class="nav-next">
+    <span>
+      <span class="nav-label">Next</span>
+      <span class="nav-name" data-i18n data-ja="makimaki" data-en="makimaki" data-zh-tw="makimaki" data-zh-cn="makimaki">makimaki</span>
+    </span>
+    <span class="arrow">&rarr;</span>
+  </a>
+</nav>
+
+<footer>
+  <div class="footer-tag" data-i18n data-ja="食を通じて、新しい文化をつくる。" data-en="Creating new culture through food." data-zh-tw="藉由飲食，創造新的文化。" data-zh-cn="通过饮食，创造新的文化。">食を通じて、新しい文化をつくる。</div>
+  <div class="footer-copy">&copy; 2026 &middot; Tokyo</div>
+</footer>
+
+<script src="common.js"></script>
+</body>
+</html>
